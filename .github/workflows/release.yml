@@ -249,7 +249,7 @@ jobs:
                       assert f'{root}/{license_file}' in archive.getnames(), license_file
           PY
           uv venv --python 3.10 .tmp/python-source
-          uv pip install --python .tmp/python-source/bin/python .tmp/python-dist/*.tar.gz pytest
+          uv pip install --python .tmp/python-source/bin/python --no-binary commitkv .tmp/python-dist/*.tar.gz pytest
           .tmp/python-source/bin/python -m pytest test/unit/test_store.py
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
