@@ -187,9 +187,11 @@ jobs:
           - runner: ubuntu-24.04
             platform: linux-x64
             target: x86_64
+            image: quay.io/pypa/manylinux2014_x86_64:2026.12.19-1@sha256:f3ba30ce0e39cd5ace96fe94e47cb9c4218e99eb1bb51610ae7a13554759d6cd
           - runner: ubuntu-24.04-arm
             platform: linux-arm64
             target: aarch64
+            image: quay.io/pypa/manylinux2014_aarch64:2026.12.19-1@sha256:9ca301a3e225feaec0fb59af402586a512dbf89d1c0db74984a7c9b60d20d1a0
           - runner: macos-15-intel
             platform: darwin-x64
             target: x86_64
@@ -216,6 +218,8 @@ jobs:
         with:
           target: ${{ matrix.target }}
           manylinux: '2014'
+          # Without it, the action runs the latest image. It is empty on macOS, where the action uses no container.
+          container: ${{ matrix.image }}
           args: --release --locked --out .tmp/python-dist
       - name: Verify the installed wheel on Python 3.10 and 3.14
         env:
