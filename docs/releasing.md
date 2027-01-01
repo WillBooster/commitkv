@@ -18,7 +18,8 @@ GITHUB_REPOSITORY=WillBooster/commitkv GITHUB_TOKEN="$(gh auth token)" bun wb re
 
 The staged package and the checkout must come from the same commit. Local publication uses
 npm's authenticated account, including OTP authentication when required. After completing a
-local publication, rerun failed jobs of that workflow run to complete Python publication.
+local publication, dispatch the workflow on the new tag as described below to complete Python
+publication. Do not rerun the failed release job: it fails because the tag already exists.
 
 ## Retry PyPI publication
 
