@@ -35,3 +35,4 @@ cache-keys = [
   { file = "rust/crates/**/Cargo.toml" },
   { file = "rust/crates/**/*.rs" },
 ]
+no-build = true
