@@ -130,7 +130,7 @@ jobs:
   release:
     if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/release-pending/'))
     needs: install
-    uses: WillBooster/reusable-workflows/.github/workflows/release.yml@8d1b0f2b89b3c957859c4fef7a4d33ac5e0296af
+    uses: WillBooster/reusable-workflows/.github/workflows/release.yml@f7e0ec21d4eb1a065c6acd12564f21afb375fc21
     permissions:
       actions: write
       contents: write
